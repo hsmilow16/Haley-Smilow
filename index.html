@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haley Smilow | Videographer & Storyteller</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #080810;
+  --white: #f0eef8;
+  --purple: #7c5cbf;
+  --purple-light: #a785e0;
+  --purple-dim: rgba(124,92,191,0.18);
+  --purple-border: rgba(124,92,191,0.35);
+  --surface: #0f0f1a;
+  --surface2: #14142a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 3rem;
+  background: linear-gradient(to bottom, rgba(8,8,16,0.96), transparent);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--purple-light); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(240,238,248,0.55);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--purple-light); }
+
+.avail-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(232,200,74,0.5);
+  background: rgba(232,200,74,0.1);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8c84a;
+  white-space: nowrap;
+}
+.avail-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #e8c84a;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-video-wrap iframe {
+  width: 100%; height: 100%;
+  border: none;
+  opacity: 0.22;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(8,8,16,0.93) 40%, rgba(8,8,16,0.3) 100%),
+    linear-gradient(to top, rgba(8,8,16,0.98) 0%, transparent 55%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2rem; height: 1px;
+  background: var(--purple-light);
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.6rem;
+}
+.hero-name .last { color: var(--purple-light); display: block; }
+
+.hero-tagline {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(240,238,248,0.6);
+  max-width: 500px;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.hero-roles {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.role-pill {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--purple-border);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  background: var(--purple-dim);
+}
+
+.cta-group { display: flex; gap: 1rem; align-items: center; }
+
+.btn {
+  padding: 0.75rem 1.8rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.22s;
+  display: inline-block;
+}
+.btn-primary { background: var(--purple); color: var(--white); font-weight: 500; }
+.btn-primary:hover { background: var(--purple-light); }
+.btn-ghost { background: transparent; color: var(--white); border: 1px solid rgba(240,238,248,0.25); }
+.btn-ghost:hover { border-color: var(--purple-light); color: var(--purple-light); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem; right: 3rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240,238,248,0.35);
+}
+.scroll-line {
+  width: 40px; height: 1px;
+  background: rgba(240,238,248,0.2);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--purple-light);
+  animation: slide-right 2s ease-in-out infinite;
+}
+@keyframes slide-right { 0% { left: -100%; } 100% { left: 100%; } }
+
+.accent-bar {
+  height: 3px;
+  background: linear-gradient(to right, var(--purple) 0%, rgba(124,92,191,0.08) 100%);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--surface);
+  border-bottom: 1px solid rgba(124,92,191,0.15);
+  padding: 0 3rem;
+}
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-block {
+  padding: 2.2rem 1rem;
+  border-right: 1px solid rgba(124,92,191,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 0.2s;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block:hover { background: rgba(124,92,191,0.06); }
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.stat-number span { color: var(--purple-light); }
+.stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(240,238,248,0.4);
+  margin-top: 0.4rem;
+}
+
+/* ── SHARED ── */
+.section {
+  padding: 5.5rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::after {
+  content: '';
+  height: 1px; width: 60px;
+  background: var(--purple-border);
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.8rem;
+}
+.about-headline .ital {
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-size: 0.5em;
+  font-weight: 300;
+  color: rgba(240,238,248,0.4);
+  display: block;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+}
+
+.about-body {
+  font-size: 0.97rem;
+  line-height: 1.95;
+  color: rgba(240,238,248,0.62);
+  margin-bottom: 1.3rem;
+}
+.about-body strong { color: rgba(240,238,248,0.88); font-weight: 500; }
+
+.pull-quote {
+  margin: 2.2rem 0;
+  padding: 1.4rem 1.6rem;
+  border-left: 2px solid var(--purple);
+  background: var(--purple-dim);
+}
+.pull-quote-text {
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(240,238,248,0.82);
+  margin-bottom: 0.6rem;
+}
+.pull-quote-source {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+}
+
+.skills-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 2rem; }
+.skill-tag {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--purple-border);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(167,133,224,0.85);
+  background: var(--purple-dim);
+}
+
+.right-col { display: flex; flex-direction: column; gap: 2.5rem; }
+
+.clients-label, .press-label, .interviews-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240,238,248,0.3);
+  margin-bottom: 1.2rem;
+}
+
+.client-list { display: flex; flex-direction: column; }
+.client-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(240,238,248,0.07);
+  gap: 1rem;
+}
+.client-item:first-of-type { border-top: 1px solid rgba(240,238,248,0.07); }
+.client-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+.client-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  color: rgba(240,238,248,0.7);
+  transition: color 0.2s;
+}
+.client-item:hover .client-name { color: var(--purple-light); }
+.client-role { margin-left: auto; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,238,248,0.28); }
+
+.press-list { display: flex; flex-direction: column; }
+.press-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(240,238,248,0.07);
+}
+.press-item:first-of-type { border-top: 1px solid rgba(240,238,248,0.07); }
+.press-name { font-size: 0.88rem; color: rgba(240,238,248,0.65); transition: color 0.2s; }
+.press-item:hover .press-name { color: var(--purple-light); }
+.press-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--purple-border);
+  color: var(--purple-light);
+  background: var(--purple-dim);
+}
+
+.interview-names { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.interview-name {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(240,238,248,0.1);
+  color: rgba(240,238,248,0.55);
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.interview-name:hover { border-color: var(--purple-border); color: var(--purple-light); background: var(--purple-dim); }
+.interview-more { font-size: 0.72rem; color: rgba(240,238,248,0.28); letter-spacing: 0.08em; margin-top: 0.6rem; font-style: italic; }
+
+/* ── WORK ── */
+.work-full { background: var(--surface); padding: 5.5rem 3rem; }
+.work-inner { max-width: 1200px; margin: 0 auto; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.work-item { position: relative; overflow: hidden; background: var(--surface2); }
+.work-item-wide { grid-column: span 2; }
+
+.vimeo-wrap { position: relative; width: 100%; padding-top: 56.25%; background: var(--surface2); }
+.vimeo-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+.work-meta {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(124,92,191,0.2);
+}
+.work-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.25rem; }
+.work-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--white); }
+.work-desc { font-size: 0.78rem; color: rgba(240,238,248,0.4); line-height: 1.6; margin-top: 0.3rem; max-width: 340px; }
+.work-org { font-size: 0.7rem; color: rgba(240,238,248,0.3); letter-spacing: 0.06em; text-align: right; white-space: nowrap; margin-left: 1rem; flex-shrink: 0; }
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(124,92,191,0.12);
+  margin-top: 3rem;
+}
+.service-card { background: var(--black); padding: 2.5rem 2rem; transition: background 0.25s; }
+.service-card:hover { background: var(--surface); }
+.service-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; color: rgba(124,92,191,0.18); margin-bottom: 1.4rem; }
+.service-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: 0.04em; margin-bottom: 0.7rem; color: var(--white); }
+.service-desc { font-size: 0.87rem; line-height: 1.8; color: rgba(240,238,248,0.5); }
+
+/* ── CONTACT ── */
+.contact-full { background: var(--surface); padding: 6rem 3rem; position: relative; overflow: hidden; }
+.contact-full::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,92,191,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.contact-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 1.2rem; }
+.contact-headline span { color: var(--purple-light); }
+.contact-sub { font-size: 0.97rem; color: rgba(240,238,248,0.55); line-height: 1.8; margin-bottom: 2.5rem; }
+
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: rgba(240,238,248,0.65);
+  font-size: 0.9rem;
+  transition: color 0.2s;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(240,238,248,0.07);
+}
+.contact-link:hover { color: var(--purple-light); }
+.contact-link-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--purple-dim);
+  border: 1px solid var(--purple-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: var(--purple-light);
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.contact-form input,
+.contact-form textarea {
+  background: rgba(240,238,248,0.04);
+  border: 1px solid rgba(124,92,191,0.22);
+  padding: 0.9rem 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: rgba(240,238,248,0.28); }
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--purple); background: rgba(124,92,191,0.07); }
+
+.btn-purple {
+  background: var(--purple);
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+  align-self: flex-start;
+}
+.btn-purple:hover { background: var(--purple-light); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(124,92,191,0.18);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: rgba(240,238,248,0.35); }
+.footer-logo span { color: rgba(167,133,224,0.5); }
+.footer-copy { font-size: 0.72rem; color: rgba(240,238,248,0.25); letter-spacing: 0.05em; }
+.footer-socials { display: flex; gap: 1.5rem; }
+.footer-socials a { color: rgba(240,238,248,0.35); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+.footer-socials a:hover { color: var(--purple-light); }
+
+/* ── ANIMATIONS ── */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── WRITING ── */
+.writing-full { background: var(--black); padding: 5.5rem 3rem; }
+.writing-inner { max-width: 1200px; margin: 0 auto; }
+
+.writing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(124,92,191,0.12);
+  margin-top: 3rem;
+}
+
+.writing-card {
+  background: var(--black);
+  padding: 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: background 0.25s;
+  text-decoration: none;
+  color: inherit;
+}
+.writing-card:hover { background: var(--surface); }
+
+.writing-outlet {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+}
+
+.writing-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.97rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(240,238,248,0.85);
+}
+
+.writing-desc {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: rgba(240,238,248,0.45);
+  flex: 1;
+}
+
+.writing-cta {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.writing-more {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+/* ── WRITING ── */
+@media (max-width: 768px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .avail-badge { font-size: 0.58rem; padding: 0.3rem 0.6rem; }
+  .hero { padding: 0 1.5rem 4rem; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-block:nth-child(2) { border-right: none; }
+  .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-item-wide { grid-column: span 1; }
+  .services-grid { grid-template-columns: 1fr; }
+  .section { padding: 4rem 1.5rem; }
+  .writing-grid { grid-template-columns: 1fr; }
+  .work-full, .contact-full, .stats-bar, .writing-full { padding-left: 1.5rem; padding-right: 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Haley <span>Smilow</span></a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="avail-badge">
+      <span class="avail-dot"></span>
+      Available for freelance
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <iframe src="https://player.vimeo.com/video/1137789643?background=1&autoplay=1&loop=1&muted=1&controls=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Videographer & Storyteller</p>
+    <h1 class="hero-name">
+      Haley
+      <span class="last">Smilow</span>
+    </h1>
+    <div class="hero-roles">
+      <span class="role-pill">Videographer</span>
+      <span class="role-pill">Content Creator</span>
+      <span class="role-pill">Storyteller</span>
+    </div>
+    <p class="hero-tagline">Giving athletes a voice and making sports feel like they matter.</p>
+    <div class="cta-group">
+      <a href="#work" class="btn btn-primary">Watch My Reel</a>
+      <a href="#contact" class="btn btn-ghost">Work With Me</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="accent-bar"></div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-block fade-up">
+      <div class="stat-number">6<span>+</span></div>
+      <div class="stat-label">Years Creating</div>
+    </div>
+    <div class="stat-block fade-up">
+      <div class="stat-number">35<span>+</span></div>
+      <div class="stat-label">Videos Produced</div>
+    </div>
+    <div class="stat-block fade-up">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Pro Organizations</div>
+    </div>
+    <div class="stat-block fade-up">
+      <div class="stat-number">1</div>
+      <div class="stat-label">World Series Shot</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <p class="section-label fade-up">About</p>
+  <div class="about-grid fade-up">
+    <div>
+      <h2 class="about-headline">
+        She's been telling<br>athlete stories<br>since age 9.
+        <span class="ital">the camera came later. the instinct never left.</span>
+      </h2>
+      <p class="about-body">
+        I'm Haley Smilow, a videographer, content creator, and storyteller. But the story 
+        starts before the camera. At <strong>9 years old</strong>, I was already interviewing 
+        MLB players including Paul Goldschmidt, Giancarlo Stanton and Joe Mauer with a notepad and 
+        a conviction that athletes had stories worth telling. By 12, <strong>the New York Times 
+        had written a feature about me</strong> for it.
+      </p>
+      <div class="pull-quote">
+        <p class="pull-quote-text">Featured in the New York Times at age 12 for sports journalism.</p>
+        <p class="pull-quote-source">The New York Times</p>
+      </div>
+      <p class="about-body">
+        My writing has appeared in <strong>Sports Illustrated for Kids</strong>, 
+        <strong>Baseball Youth</strong>, <strong>The Mercury News</strong>, <strong>AZ Big Media</strong> and <strong>Cronkite News</strong>. 
+        In college, I picked up a camera and realized video could do something words alone couldn't. I've never looked back.
+      </p>
+      <p class="about-body">
+        Since 2019 I've covered nearly every ASU sport, shot a <strong>World Series</strong>, 
+        and produced content for the <strong>Arizona Diamondbacks</strong> and
+        <strong>Phoenix Rising FC</strong>. 
+        My goal is always the same: give athletes a voice, make the sport feel like it matters, 
+        and leave the audience feeling something.
+      </p>
+      <p class="about-body">
+        I'm a collaborator through and through. Positive energy, team-first, and genuinely 
+        in love with the craft at every stage of the process.
+      </p>
+      <div class="skills-row">
+        <span class="skill-tag">Cinematography</span>
+        <span class="skill-tag">Editing</span>
+        <span class="skill-tag">Sports Content</span>
+        <span class="skill-tag">Documentary</span>
+        <span class="skill-tag">Color Grading</span>
+        <span class="skill-tag">Social Media</span>
+        <span class="skill-tag">Brand Storytelling</span>
+        <span class="skill-tag">Writing</span>
+        <span class="skill-tag">SEO</span>
+        <span class="skill-tag">Web Production</span>
+        <span class="skill-tag">Copy Editing</span>
+        <span class="skill-tag">Broadcast</span>
+      </div>
+    </div>
+    <div class="right-col">
+      <div>
+        <p class="clients-label">Video experience with</p>
+        <div class="client-list">
+          <div class="client-item"><div class="client-dot"></div><span class="client-name">Arizona Diamondbacks</span><span class="client-role">MLB</span></div>
+          <div class="client-item"><div class="client-dot"></div><span class="client-name">Phoenix Rising FC</span><span class="client-role">USL</span></div>
+          <div class="client-item"><div class="client-dot"></div><span class="client-name">KAZT-TV7</span><span class="client-role">Broadcast</span></div>
+          <div class="client-item"><div class="client-dot"></div><span class="client-name">Arizona State</span><span class="client-role">NCAA</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="press-label">Published in</p>
+        <div class="press-list">
+          <div class="press-item"><span class="press-name">The New York Times</span><span class="press-tag">Featured</span></div>
+          <div class="press-item"><span class="press-name">Sports Illustrated for Kids</span><span class="press-tag">Written</span></div>
+          <div class="press-item"><span class="press-name">Major League Baseball</span><span class="press-tag">Editor / Web</span></div>
+          <div class="press-item"><span class="press-name">The Mercury News</span><span class="press-tag">Written</span></div>
+          <div class="press-item"><span class="press-name">AZ Big Media</span><span class="press-tag">Written</span></div>
+          <div class="press-item"><span class="press-name">Baseball Youth</span><span class="press-tag">Written</span></div>
+          <div class="press-item"><span class="press-name">Cronkite News</span><span class="press-tag">Written</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="interviews-label">Notable interviews (100+)</p>
+        <div class="interview-names">
+          <span class="interview-name">Paul Goldschmidt</span>
+          <span class="interview-name">Giancarlo Stanton</span>
+          <span class="interview-name">Joe Mauer</span>
+        </div>
+        <p class="interview-more">...and 100+ more across MLB and beyond</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<div id="work" class="work-full">
+  <div class="work-inner">
+    <p class="section-label fade-up">Selected Work</p>
+    <div style="margin-bottom: 2rem; margin-top: -1rem;">
+      <a href="https://vimeo.com/haleysmilow" target="_blank" class="btn btn-ghost" style="font-size:0.72rem;">View Full Vimeo Profile ↗</a>
+    </div>
+    <div class="work-grid fade-up">
+      <div class="work-item work-item-wide">
+        <div class="vimeo-wrap">
+          <iframe src="https://player.vimeo.com/video/1137789643?color=7c5cbf&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="work-meta">
+          <div class="work-info">
+            <div class="work-label">Highlight Reel</div>
+            <div class="work-title">Haley Smilow | Official Reel</div>
+            <div class="work-desc">My best and favorite shots from the last two years, across pro sports, live events, and athlete storytelling.</div>
+          </div>
+          <div class="work-org">Phoenix Rising · ASU · Dbacks</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="vimeo-wrap">
+          <iframe src="https://player.vimeo.com/video/967277783?color=7c5cbf&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="work-meta">
+          <div class="work-info">
+            <div class="work-label">Player Feature</div>
+            <div class="work-title">Gabi Torres</div>
+            <div class="work-desc">An authentic portrait of Torres's journey and his deep connection with Phoenix Rising FC.</div>
+          </div>
+          <div class="work-org">Phoenix Rising FC</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="vimeo-wrap">
+          <iframe src="https://player.vimeo.com/video/859986696?color=7c5cbf&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="work-meta">
+          <div class="work-info">
+            <div class="work-label">Hype Film</div>
+            <div class="work-title">In-Game Hype Video</div>
+            <div class="work-desc">Connecting the past and present of Dbacks baseball, built to fire up the crowd mid-game.</div>
+          </div>
+          <div class="work-org">Arizona Diamondbacks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WRITING -->
+<div id="writing" class="writing-full">
+  <div class="writing-inner">
+    <p class="section-label fade-up">Writing</p>
+    <div class="writing-grid fade-up">
+
+      <a href="https://www.mercurynews.com/author/haley-smilow/" target="_blank" class="writing-card">
+        <div class="writing-outlet">The Mercury News</div>
+        <div class="writing-title">A's & Giants Spring Training Coverage</div>
+        <div class="writing-desc">On-the-ground reporting from spring training covering the Oakland A's and San Francisco Giants for one of California's leading regional papers.</div>
+        <div class="writing-cta">Read Articles ↗</div>
+      </a>
+
+      <a href="https://azbigmedia.com/author/haley-smilow/" target="_blank" class="writing-card">
+        <div class="writing-outlet">AZ Big Media</div>
+        <div class="writing-title">Sports and Business Coverage</div>
+        <div class="writing-desc">Written work covering Arizona sports and business for one of the state's most prominent media brands.</div>
+        <div class="writing-cta">Read Articles ↗</div>
+      </a>
+
+      <a href="https://www.sikids.com/author/haley-smilow" target="_blank" class="writing-card">
+        <div class="writing-outlet">Sports Illustrated for Kids</div>
+        <div class="writing-title">Youth Sports Journalism</div>
+        <div class="writing-desc">Published feature writing in one of the most recognized sports publications for young audiences in the country.</div>
+        <div class="writing-cta">Read Articles ↗</div>
+      </a>
+
+      <div class="writing-card" style="cursor:default;">
+        <div class="writing-outlet">Baseball Youth</div>
+        <div class="writing-title">Youth Baseball Coverage</div>
+        <div class="writing-desc">Feature writing and reporting covering youth and professional baseball for a publication dedicated to the sport.</div>
+      </div>
+
+      <div class="writing-card" style="cursor:default;">
+        <div class="writing-outlet">Cronkite News</div>
+        <div class="writing-title">Sports Journalism at Cronkite</div>
+        <div class="writing-desc">Reporting produced through the Walter Cronkite School of Journalism at Arizona State University.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <p class="section-label fade-up">Services</p>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-title">Sports Videography</h3>
+      <p class="service-desc">Game coverage, player features, hype films and behind-the-scenes content. I know how to move with the sport and find the moments that matter.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-title">Documentary & Storytelling</h3>
+      <p class="service-desc">Long-form narratives and short features that go beyond the highlight reel, exploring the person behind the athlete and the story behind the game.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3 class="service-title">Content Creation</h3>
+      <p class="service-desc">Social-first video content built for engagement across Instagram, TikTok, and YouTube. Polished, platform-aware, and built to perform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-full">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label">Contact</p>
+      <h2 class="contact-headline">Let's tell<br>a story<br><span>together.</span></h2>
+      <p class="contact-sub">Have a project, a story, or just want to connect? I'm currently available for freelance work and would love to hear what you're building.</p>
+      <div class="contact-links">
+        <a href="mailto:smilow2001@gmail.com" class="contact-link">
+          <div class="contact-link-icon">@</div>
+          smilow2001@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/haley-smilow-7b0a09164/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          linkedin.com/in/haley-smilow
+        </a>
+        <a href="https://x.com/Smilow_Reports" target="_blank" class="contact-link">
+          <div class="contact-link-icon">𝕏</div>
+          @Smilow_Reports
+        </a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Email Address" />
+      <input type="text" placeholder="Project Type" />
+      <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      <button class="btn-purple" type="button">Send Message →</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Haley <span>Smilow</span></div>
+  <div class="footer-copy">© 2026 Haley Smilow. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="mailto:smilow2001@gmail.com">Email</a>
+    <a href="https://vimeo.com/haleysmilow" target="_blank">Vimeo</a>
+    <a href="https://www.linkedin.com/in/haley-smilow-7b0a09164/" target="_blank">LinkedIn</a>
+    <a href="https://x.com/Smilow_Reports" target="_blank">X</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
